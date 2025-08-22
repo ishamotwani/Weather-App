@@ -30,6 +30,14 @@ function getWeather() {
             console.error('Error fetching current weather data:', error);
             alert('Error fetching current weather data. Please try again.');
         });
+
+    fetch(forecastUrl)
+        .then(response => response.json())
+        .then(data => displayHourlyForecast(data.list))
+        .catch(error => {
+            console.error('Error fetching hourly forecast data:', error);
+            alert('Error fetching hourly forecast data. Please try again.');
+        });
 }
 
 function displayWeather(data) {
@@ -91,7 +99,7 @@ function displayWeather(data) {
 }
 
 
-/*function displayHourlyForecast(hourlyData) {
+function displayHourlyForecast(hourlyData) {
     const hourlyForecastDiv = document.getElementById('hourly-forecast');
 
     hourlyForecastDiv.innerHTML = ''; // Clear existing HTML
@@ -116,7 +124,7 @@ function displayWeather(data) {
         hourlyForecastDiv.innerHTML += hourlyItemHtml;
 
     });
-}*/
+}
 
 function showImage() {
     const weatherIcon = document.getElementById('weather-icon');

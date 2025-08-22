@@ -20,7 +20,8 @@ body {
 }
 
 #weather-container{
-    max-width: 400px;
+    max-width: 800px;
+    max-height: 800px;
     background: rgba(255, 255, 255, 0.3);
     padding: 20px;
     border-radius: 15px;
@@ -41,7 +42,26 @@ body {
     margin-top: 50px;
     
 }
+.temp-info {
+    display: flex;
+    justify-content: center;   /* centers items horizontally */
+    align-items: center;       /* aligns vertically */
+    gap: 30px;                 /* space between temperature and details */
+    margin-top: 20px;
+    flex-wrap: wrap;           /* ensures it looks good on small screens */
+}
 
+#temp-div p {
+    font-size: 60px;
+    margin: 0;
+    color: #fff;
+}
+
+#weather-info {
+    font-size: 18px;
+    color: #fff;
+    text-align: left;
+}
 #weather-info, #hourly-forecast{
     display: none;
 }
@@ -84,9 +104,6 @@ button:hover {
     margin-top: -30px;
 }
 
-#weather-info {
-    font-size: 20px;
-}
 
 #weather-icon {
     width: 200px;
