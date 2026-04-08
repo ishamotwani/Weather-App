@@ -38,64 +38,42 @@ function getWeather() {
             console.error('Error fetching hourly forecast data:', error);
             alert('Error fetching hourly forecast data. Please try again.');
         });
+    
+    document.getElementById('weather-container').style.display = 'block';
 }
 
 function displayWeather(data) {
     const tempDivInfo = document.getElementById('temp-div');
-    const weatherInfoDiv = document.getElementById('weather-info');
     const weatherIcon = document.getElementById('weather-icon');
-    
+
     // Clear previous content
-    weatherInfoDiv.innerHTML = '';
     tempDivInfo.innerHTML = '';
 
-    if (data.cod === '404') {
-        weatherInfoDiv.innerHTML = `<p>${data.message}</p>`;
-    } else {
-        const cityName = data.name;
-        const temperature = Math.round(data.main.temp); // Temperature in Celsius
-        const feelsLike = Math.round(data.main.feels_like); // Feels like temperature
-        const description = data.weather[0].description;
-        const iconCode = data.weather[0].icon;
-        const iconUrl = `https://openweathermap.org/img/wn/${iconCode}@4x.png`;
-
-        const temperatureHTML = `
-            <p>${temperature}°C</p>
-        `;
-
-        const weatherHtml = `
-            <p style="font-size: 25px; padding: 10px;">${cityName}</p>
-            <p></p>
-            <p style="font-size: 25px; padding: 20px;">${description}</p>
-        `;
-
-        const humidityHTML = `
-            <p id="humidity"><i class="fa-solid fa-droplet"></i> Humidity: ${data.main.humidity}%</p>
-        `;
-
-        const windSpeedHTML = `
-            <p id="wind-speed"><i class="fa-solid fa-wind"></i> Wind Speed: ${data.wind.speed} m/s</p>
-        `;
-
-        const feelsLikeHTML = `
-            <p id="feels-like"><i class="fa-solid fa-temperature-three-quarters"></i> Feels Like: ${feelsLike}°C</p>
-        `;
-
-        const pressureHTML = `
-            <p id="pressure"><i class="fa-solid fa-weight-scale"></i> Pressure: ${data.main.pressure} hPa</p>
-        `;
-
-        tempDivInfo.innerHTML = weatherHtml + temperatureHTML;
-        weatherInfoDiv.innerHTML = humidityHTML + windSpeedHTML + feelsLikeHTML + pressureHTML;
-        weatherIcon.src = iconUrl;
-        weatherIcon.alt = description;
-
-
-        // Show the weather info div
-        weatherInfoDiv.style.display = 'block';
-
-        showImage();
+    // ✅ Error handling (you removed this earlier)
+    if (data.cod !== 200) {
+        tempDivInfo.innerHTML = `<p>City not found</p>`;
+        return;
     }
+
+    const cityName = data.name;
+    const temperature = Math.round(data.main.temp);
+    const description = data.weather[0].description;
+    const iconCode = data.weather[0].icon;
+    const iconUrl = `https://openweathermap.org/img/wn/${iconCode}@4x.png`;
+
+    // ✅ Clean UI (only what you need)
+    const weatherHTML = `
+        <p style="font-size: 25px;">${cityName}</p>
+        <p style="font-size: 20px;">${description}</p>
+        <p style="font-size: 50px;">${temperature}°C</p>
+    `;
+
+    tempDivInfo.innerHTML = weatherHTML;
+
+    weatherIcon.src = iconUrl;
+    weatherIcon.alt = description;
+
+    showImage();
 }
 
 

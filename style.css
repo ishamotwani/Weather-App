@@ -10,23 +10,58 @@ Filename: style.css
 */
 
 body {
-    background: url(https://images.unsplash.com/photo-1580193769210-b8d1c049a7d9?q=80&w=2674&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dng-daytime-kcvlb727mn8);
+    background: url("https://images.unsplash.com/photo-1422493757035-1e5e03968f95?q=80&w=2008&auto=format&fit=crop");
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
     display: flex;
+    flex-direction: column;   /* 👈 IMPORTANT */
     align-items: center;
-    justify-content: center;
-    height: 100vh;
+    justify-content: flex-start; /* 👈 push content from top */
+    
+    min-height: 100vh;
     margin: 0;
 }
 
+.app-title {
+    margin-top: 30px;
+    font-size: 32px;
+    color: white;
+}
+
+.search-bar {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.search-bar input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    width: 200px;
+}
+
+.search-bar button {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    background: #4875d7;
+    color: white;
+    cursor: pointer;
+}
+
+.search-bar button:hover {
+    background: #0d224f;
+}
+
 #weather-container{
-    max-width: 800px;
-    max-height: 800px;
-    background: rgba(255, 255, 255, 0.3);
+    display: none;
+    max-width: 500px;
+    margin-top: 30px;
+    background: rgba(172, 87, 87, 0.3);
     padding: 20px;
     border-radius: 15px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-    backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     text-align: center;
     /*width: 80%;  default width 
@@ -36,19 +71,17 @@ body {
 
 .weather-details{
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    /*align-items: center;*/
+    /*justify-content: space-between;*/
     padding: 0 20px;
     margin-top: 50px;
     
 }
 .temp-info {
     display: flex;
-    justify-content: center;   /* centers items horizontally */
-    align-items: center;       /* aligns vertically */
-    gap: 30px;                 /* space between temperature and details */
+    flex-direction: column;
+    align-items: center;
     margin-top: 20px;
-    flex-wrap: wrap;           /* ensures it looks good on small screens */
 }
 
 #temp-div p {
@@ -57,11 +90,11 @@ body {
     color: #fff;
 }
 
-#weather-info {
+/*#weather-info {
     font-size: 18px;
     color: #fff;
     text-align: left;
-}
+}*/
 #weather-info, #hourly-forecast{
     display: none;
 }
@@ -101,13 +134,12 @@ button:hover {
 
 #temp-div p {
     font-size: 60px;
-    margin-top: -30px;
 }
 
 
 #weather-icon {
-    width: 200px;
-    height: 200px;
+    width: 120px;
+    height: 120px;
     margin: 0 auto 10px; 
     margin-bottom: 0;
     display: none;
