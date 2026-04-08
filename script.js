@@ -2,7 +2,7 @@
       COMP125 - Client-Side Web Development
 
       Assignment 4- Weather App
-      Author: Rojina Chemjong
+      Author: Isha Motwani
       Date:   10/8/2024
 
 Filename: script.js
